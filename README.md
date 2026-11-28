@@ -1,6 +1,6 @@
 # MathOverflow 503314: the odd-d conjecture holds when m has at most two prime factors
 
-**Status: preliminary.** Paper proof only, no Lean. Two independent referees (Fable, Gemini) found it CORRECT.
+**Status: preliminary.** Paper proof; two independent referees (Fable, Gemini) CORRECT; no Lean.
 Computer search: no odd-d counterexample for any m ≤ 4200. Version 0.1.0, 28 November 2026.
 
 ## The question and the result
