@@ -1,9 +1,10 @@
 # MathOverflow 503314: the odd-d conjecture holds
 
-Ming-Chih Kao (Stanford University). Version 0.2.0, 28 November 2026. **Preliminary.**
+Ming-Chih Kao (Stanford University). Version 0.2.1, 28 November 2026. **Preliminary.**
 
-**Status:** v0.2.0 (preliminary): full answer for odd d; paper proof; one independent referee (Fable) CORRECT on
-the full proof, two (Fable, Gemini) on the two-prime case; Astra review pending; no Lean; Ikeda 1983 unread.
+**Status:** v0.2.1 (preliminary): full answer for odd d; paper proof; three independent referees (Fable, Gemini,
+Astra) CORRECT on the full proof, two (Fable, Gemini) on the two-prime case; no Lean; Ikeda 1983 unread.
+v0.2.1 adds the referees' fixes (s ≥ 2 in Lemmas 2(b) and 4, and clarifications); see `REVIEW-RESPONSES.md`.
 
 ## Credits and prior work
 
@@ -31,9 +32,10 @@ primitive-character identities of Lemma 2, the K-invariance vanishing Lemma 3, L
 number of prime factors) came from a brainstorm by Gemini 4 Neon (Google DeepMind). Lane A, a Claude Code agent
 (Anthropic), checked every step by hand, rewrote it in the form given here and ran the numerical checks in
 `code/`. Theorem A was found by Claude Code agents (Fable, Anthropic). All of this was directed by the author, who
-is responsible for the work. Referees: a fresh Fable instance (adversarial, with numerical checks) found Part I
-correct, with cosmetic fixes that are applied here; Fable and Gemini 4 Neon independently found the Appendix
-correct. An Astra review of Part I is pending. Nothing is formalised in Lean.
+is responsible for the work. Referees: a fresh Fable instance (adversarial, with numerical checks), Gemini 4 Neon and Astra 6.2
+(two separate runs) each found Part I correct; their fixes are applied here (`REVIEW-RESPONSES.md`). Fable and
+Gemini 4 Neon independently found the Appendix correct. These are AI referees; no human expert has checked the
+proof yet. Nothing is formalised in Lean.
 
 ## Statement
 
@@ -56,15 +58,20 @@ Notation: U_n = (ℤ/n)^×, H_i = ⟨r_i⟩, G_i = ±H_i, f = 1_{G1} − 1_{G2} 
 (b) −1 ∉ H_i; G_i = H_i × {±1} is cyclic of order 2d, H_i = G_i² is its unique subgroup of order d. So
     G1 = G2 ⇔ H1 = H2, and H1 ⊂ G2 ⇒ H1 = H2. G_i = −G_i, so f is even.
 (c) For h ∈ H_i and p | m: −h ≢ 1 (mod p) (r^u ≡ −1 mod p impossible, odd order).
-(d) Equivalent form. Each factor ξ^k − ξ^{±k r^u} = ξ^k(1 − ξ^{k(±r^u − 1)}), and {±r^u : 1 ≤ u ≤ d−1} = G∖{±1}.
+(d) Absolute-value form. Each factor ξ^k − ξ^{±k r^u} = ξ^k(1 − ξ^{k(±r^u − 1)}), and {±r^u : 1 ≤ u ≤ d−1} = G∖{±1}.
     Multiplying by the common factor |1 − ζ^{−2}| ≠ 0 (ζ ≠ ±1, m odd) gives, for every m-th root of unity ζ ≠ 1,
       Φ_{G1}(ζ) = Φ_{G2}(ζ),  Φ_G(ζ) := Π_{g ∈ G∖{1}} |1 − ζ^{g−1}|.          (**)
     If e | m and G → U_e is injective, Φ_G(ζ) for ζ ∈ μ_e equals Φ_{Ḡ}(ζ) with Ḡ = G mod e = ±⟨r mod e⟩.
+    (**) is equivalent to the absolute values of (*) agreeing, and only this direction ((*) ⇒ (**)) is used. The
+    complex identity (*) also follows from (**): for e | m, e > 1, at ζ = e^{2πi/e} one has
+    ζ^{−1}(ζ − ζ^a)(ζ − ζ^{−a}) = 2cos(2π/e) − 2cos(2πa/e) ≥ 0 for every unit a mod e, so both sides of (*) have
+    the common phase ζ^{d−1}; Galois conjugation gives the other primitive e-th roots (Astra).
+    From now on "the hypotheses" means: ord_m(r_i) = d odd, gcd(r_i − 1, m) = 1, gcd(m, d) = 1 and (**).
 
 ## 1. Reduction to squarefree m
-Let m0 = rad(m). For p^a ‖ m the kernel of U_{p^a} → U_p has order p^{a−1}, prime to d, so reduction mod m0 is
-injective on d-torsion: ord_{m0}(r_i) = d, gcd(r_i − 1, m0) = 1, gcd(m0, d) = 1, and by (d) the hypothesis (**)
-holds for m0 (restrict to μ_{m0}). If r1 ≡ r2^c mod m0, then r1 r2^{−c} is d-torsion and ≡ 1 mod m0, hence ≡ 1
+Let m0 = rad(m). For p^a ‖ m the kernel of U_{p^a} → U_p has order p^{a−1}, which is odd (m is odd) and prime
+to d, so reduction mod m0 is injective on 2d-torsion, in particular on G_i and on d-torsion: ord_{m0}(r_i) = d,
+gcd(r_i − 1, m0) = 1, gcd(m0, d) = 1, and by (d) the hypothesis (**) holds for m0 (restrict to μ_{m0}). If r1 ≡ r2^c mod m0, then r1 r2^{−c} is d-torsion and ≡ 1 mod m0, hence ≡ 1
 mod m. So assume m = p_1 ⋯ p_s squarefree, and identify U_m = Π_j U_{p_j} (CRT coordinates x = (x_1,…,x_s)).
 Let P_j be the averaging operator over x_j ∈ U_{p_j} on functions on U_m, and c := f(x+1) + f(x−1) on U_m
 (c(x) = c_1(x) − c_2(x), c_i(x) = 1_{G_i}(x+1) + 1_{G_i}(x−1) = #{g ∈ G_i : g − 1 = ±x}, using G_i = −G_i).
@@ -72,10 +79,12 @@ Let P_j be the averaging operator over x_j ∈ U_{p_j} on functions on U_m, and 
 ## 2. Lemma 2 (consequences of (**))
 (a) Zero pattern: for e | m, e > 1, Φ_{G_i}(ζ_e) = 0 iff G_i → U_e is not injective; so injectivity mod e is the
     same for i = 1, 2. Let S_ess = {p | m : G_i not injective mod m/p}.
-(b) Kernels: for a prime q | m let K_i(q) = {g ∈ G_i : g ≡ 1 mod m/q}. Then K_1(q) = K_2(q) =: K_q ⊂ H1 ∩ H2.
+(b) Kernels: assume s ≥ 2. For a prime q | m let K_i(q) = {g ∈ G_i : g ≡ 1 mod m/q}. Then
+    K_1(q) = K_2(q) =: K_q ⊂ H1 ∩ H2. (For s = 1 the kernel is all of G_i, e.g. m = 7, r = 2; only s ≥ 2 is used.)
     Proof: N_i := Π_{u∈U_m} Φ_{G_i}(ξ^u) (all factors nonzero: G_i injective mod m). For a ≠ 0 with
     gcd(a, m) = t, m' = m/t: U_m → U_{m'} is onto with fibres of size φ(t), so Π_u |1 − ξ^{ua}| = Φ_{m'}(1)^{φ(t)},
-    and Φ_{m'}(1) = q if m' = q is prime, = 1 if m' is composite squarefree. Hence
+    where here Φ_{m'} is the m'-th cyclotomic polynomial (not Φ_G), and Φ_{m'}(1) = q if m' = q is prime,
+    = 1 if m' is composite squarefree. Hence
     N_i = Π_q q^{φ(m/q) (|K_i(q)| − 1)}. (For s ≥ 2, g ≡ 1 mod m/q forces g ∈ H_i by (c).) Unique factorization
     gives |K_1(q)| = |K_2(q)|; both lie in {x : x ≡ 1 mod m/q} ≅ U_q, which is cyclic, so they are equal.
     |K_q| is odd; q ∈ S_ess ⇔ |K_q| ≥ 3. (s = 1 is trivial: U_m cyclic.)
@@ -84,7 +93,8 @@ Let P_j be the averaging operator over x_j ∈ U_{p_j} on functions on U_m, and 
     to (**) at ζ = ξ^u. A factor with a = g − 1 non-unit (p | a) depends only on u mod m/p, and ψ_p ≠ 1 kills it.
     A unit a contributes ψ(a)·T(ψ), T(ψ) = Σ_w ψ̄(w) log|1 − ξ^w| = −τ(ψ̄) L(1, ψ) ≠ 0 (expand
     −log|1 − ξ^w| = ½ Σ_n (ξ^{nw} + ξ^{−nw})/n, conditionally convergent; only the finite sum over w is
-    interchanged; Σ_w ψ̄(w) ξ^{nw} = ψ(n) τ(ψ̄) for all n as ψ is primitive). Hence Σ_{g∈G_i, g−1∈U} ψ(g − 1) agree, i.e.
+    interchanged; Σ_w ψ̄(w) ξ^{nw} = ψ(n) τ(ψ̄) for all n as ψ is primitive). Hence Σ_{g∈G_i, g−1∈U} ψ(g − 1) agree for
+    i = 1, 2. As G_i = −G_i and ψ is even, Σ_x c_i(x) ψ(x) = 2 Σ_{g∈G_i, g−1∈U} ψ(g − 1), so
     Σ_x c(x) ψ(x) = 0 for all even primitive ψ; odd ψ give 0 because c is even. Π_j (I − P_j) is the projection
     onto the span of primitive characters.
 
@@ -103,15 +113,18 @@ weighting by Π w_j(t_j) and summing: RHS → 0, LHS → B̂(1). So B̂(1) = 0; 
 squarefree, {ζ_M^y : y ∈ U_M} is a ℚ-basis of ℚ(ζ_M), and A, B are ℚ-valued on U_M: A ≡ B ≡ 0.
 
 ## 4. Lemma 4 (pairs determine cyclic subgroups)
-If H1, H2 ≤ Π U_{p_j} are cyclic and H1 mod p_a p_b = H2 mod p_a p_b for all a < b, then H1 = H2.
+Let s ≥ 2. If H1, H2 ≤ Π_{j=1}^s U_{p_j} are cyclic and H1 mod p_a p_b = H2 mod p_a p_b for all a < b, then
+H1 = H2. (For s = 1 the pair condition is vacuous: {1} and ⟨2⟩ in U_7.)
 Proof. Let r1 = (u_j), r2 = (v_j) be generators. The pair condition (s ≥ 2) gives ⟨u_j⟩ = ⟨v_j⟩ =: C_j of order
 d_j, so v_j = u_j^{k_j} with k_j a unit mod d_j. For a < b, (v_a, v_b) = (u_a, u_b)^{c_ab} gives c_ab ≡ k_a mod d_a and
 c_ab ≡ k_b mod d_b, so k_a ≡ k_b mod gcd(d_a, d_b). The generalized CRT gives k ≡ k_j mod d_j for all j, so
 r2 = r1^k ∈ H1; |H1| = |H2| = lcm_j d_j, so H1 = H2.
 
 ## 5. Induction on s (m squarefree)
-s = 1: trivial. s ≥ 2: assume the theorem for fewer prime factors. Order S_ess = {p_1,…,p_r}.
-For j > r, G_i is injective mod m/p_j, the hypotheses hold mod m/p_j (§0(d)), so by induction
+The statement proved by induction is the Theorem with (*) replaced by (**) (the hypotheses of §0(d)).
+s = 1: trivial (U_{p_1} is cyclic). s ≥ 2: assume it for fewer prime factors. Order S_ess = {p_1,…,p_r}.
+For j > r, G_i is injective mod m/p_j by 2(a), so ord_{m/p_j}(r_i) = d; the gcd conditions descend, and (**)
+holds mod m/p_j by restricting to μ_{m/p_j} and §0(d). So by induction
 G1 mod (m/p_j) = G2 mod (m/p_j) =: Ḡ^{(j)}. Let L_i^{(j)} = {g mod m/p_j : g ∈ G_i, g ≡ 1 mod p_j} ≤ Ḡ^{(j)}.
 Summing over x_j ∈ U_{p_j} (x_j + 1 ≠ 1, x_j − 1 ≠ −1) and using the bijection G_i → Ḡ^{(j)}:
   (p_j − 1) P_j c (x') = [1_{L2}(x'+1) − 1_{L1}(x'+1)] + [1_{−L2}(x'−1) − 1_{−L1}(x'−1)].       (‡)
@@ -244,9 +257,12 @@ at the levels where (*) reads 0 = 0. Part I gets around this with Lemma 2(b) and
 - **Checks of Part I** (`code/check_full.py`, `code/referee_lemma3.py`, `code/referee_checks.py`; outputs in
   `code/output/`). The norm formula of Lemma 2(b) and the character identity behind Lemma 2(c) hold numerically
   on m = 1729, 2387, 20801 and on three 3-prime moduli (errors ≤ 3·10^{−7}). The linear map of Lemma 3 is
-  injective on K-invariant pairs whenever all |K_j| ≥ 3 in the tested cases (M = 7, 13, 77, 91, 143, 1729), and
-  has a kernel for M = 7 with |K| ≤ 2 and for M = 91 with K of order 3 × 1, so the hypothesis |K_j| ≥ 3 is
-  needed. Identity (‡) has no mismatch on 47 (pair, j) instances with G1 ≠ G2. A direct comparison of |(*)| over
+  injective on K-invariant pairs whenever all |K_j| ≥ 3 in the tested cases (M = 7, 13, 77, 91, 143, 1729). It
+  can have a nontrivial kernel when some |K_j| ≤ 2: it does for M = 7 with |K| ≤ 2 and for M = 91 with K of
+  order 3 × 1, but not for M = 91 with orders 3 × 2, nor (examples from the Astra referees) for M = 77 with
+  K_7 = {±1}, K_11 = U_11 or M = 91 with K_7 = {±1}, K_13 = U_13 (`code/output/lemma3_kernel_examples.log`). So
+  the hypothesis |K_j| ≥ 3 cannot simply be dropped, though it is not always necessary. Identity (‡) has no
+  mismatch on 47 (pair, j) instances with G1 ≠ G2. A direct comparison of |(*)| over
   all admissible subgroups finds no collision for m = 91, 133, 217, 247, 1729, 2821, 4921, 9139, 63973; these
   moduli have few subgroups each, so this is a sanity check only.
 - **Checks of the Appendix.** Referee checks confirmed the §A1 identity, the §A2a norm formula and the §A2b counts

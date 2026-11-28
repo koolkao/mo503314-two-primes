@@ -1,9 +1,10 @@
 # MathOverflow 503314: the odd-d conjecture holds
 
-**Status:** v0.2.0 (preliminary): full answer for odd d; paper proof; one independent referee (Fable) CORRECT on
-the full proof, two (Fable, Gemini) on the two-prime case; Astra review pending; no Lean; Ikeda 1983 unread.
-Computer search: no odd-d counterexample for any m ≤ 4200. Version 0.2.0, 28 November 2026 (v0.1.0 had the
-two-prime case only). Novelty: new as far as we searched; Ikeda's 1983 paper (J. Math. Soc. Japan 35) has not yet
+**Status:** v0.2.1 (preliminary): full answer for odd d; paper proof; three independent referees (Fable, Gemini,
+Astra) CORRECT on the full proof, two (Fable, Gemini) on the two-prime case; no Lean; Ikeda 1983 unread.
+Computer search: no odd-d counterexample for any m ≤ 4200. Version 0.2.1, 28 November 2026 (v0.2.0 plus the
+referees' fixes, see `REVIEW-RESPONSES.md`; v0.1.0 had the two-prime case only). The referees are AI models; no
+human expert has checked the proof yet. Novelty: new as far as we searched; Ikeda's 1983 paper (J. Math. Soc. Japan 35) has not yet
 been read, and this note will be updated if it already contains these results.
 
 ## The question and the result
@@ -51,6 +52,9 @@ multiset {g − 1}.
   comparison of |(*)| over all admissible subgroups for 9 moduli up to 63973; `code/referee_checks.py lemmas`:
   Lemma 2(b), 2(c) and identity (‡) on three 3-prime moduli. The last two scripts were written by the Fable
   referee.
+- `REVIEW-RESPONSES.md`: referee findings on v0.2.0 and how v0.2.1 answers them; `reviews/`: the full Astra
+  and Gemini reports.
+- `code/lemma3_kernel_examples.py`: the Lemma 3 cases raised by the Astra referees (log in `code/output/`).
 - `code/output/`: logs. `check_full.log`, `referee_lemma3.log`, `referee_checks_thm.log`,
   `referee_checks_lemmas.log`: outputs of the four checks above (v0.2.0, run 28 November 2026).
   `search_odd_3_400.log`, `search_odd_401_2000.log`, `search_odd_2001_4200.log`: odd d, no HIT line (no
@@ -72,6 +76,7 @@ Python 3 with numpy and sympy (tested with Python 3.13, numpy 2, sympy 1.14).
     python3 referee_lemma3.py      # Lemma 3 injectivity ranks
     python3 referee_checks.py thm  # direct search on 9 moduli
     python3 referee_checks.py lemmas
+    python3 lemma3_kernel_examples.py
 
 ## Credits
 

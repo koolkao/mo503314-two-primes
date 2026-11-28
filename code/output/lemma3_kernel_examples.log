@@ -1,0 +1,6 @@
+Lemma3 [7, 11] |K_j| = [2, 10] rank 6 of 6 INJECTIVE
+Lemma3 [7, 13] |K_j| = [2, 12] rank 6 of 6 INJECTIVE
+Lemma3 [7, 13] |K_j| = [3, 2] rank 24 of 24 INJECTIVE
+Lemma3 [7, 13] |K_j| = [3, 1] rank 44 of 48 kernel dim 4
+Lemma3 [7] |K_j| = [1] rank 5 of 12 kernel dim 7
+nice -n 19 python3 lemma3_kernel_examples.py  0.21s user 0.07s system 54% cpu 0.513 total
