@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this result, please cite it as below."
+title: "MathOverflow 503314: the odd-d conjecture holds when m has at most two prime factors (preliminary)"
+authors:
+  - family-names: Kao
+    given-names: Ming-Chih
+    affiliation: Stanford University
+type: software
+abstract: >-
+  Preliminary. MathOverflow 503314 conjectures that if r1, r2 have odd multiplicative order d modulo m, with
+  gcd(m, d) = 1 and gcd(r_i - 1, m) = 1, and the products prod_{u=1}^{d-1} (xi^k - xi^{k r^u})(xi^k - xi^{-k r^u})
+  agree for r = r1, r2 at every k (xi = e^{2 pi i/m}), then <r1> = <r2> in (Z/m)^x. We prove this whenever m has
+  at most two distinct prime factors, for every odd d, using only the absolute values at k coprime to m. Known
+  before: d an odd prime (Ikeda 1980, Theorem 3.7) and m a prime power (Colantonio-Lauret, arXiv:2602.12939).
+  Paper proof only, no Lean; two independent AI referees (Fable, Gemini) found it correct. An exact computer
+  search finds no odd-d counterexample for any m <= 4200. Written by Claude Code agents directed by the author,
+  who is responsible for the work.
+version: 0.1.0
+date-released: 2026-11-28
+license: Apache-2.0
+repository-code: "https://github.com/koolkao/mo503314-two-primes"
+keywords: [roots of unity, cyclotomic units, Dirichlet characters, lens spaces, isospectral, spherical space forms, MathOverflow]
+references:
+  - type: generic
+    title: "Identity involving primitive roots of unity (MathOverflow question 503314)"
+    authors: [{name: emiliocba}]
+    url: "https://mathoverflow.net/questions/503314"
+  - type: article
+    title: "On the spectrum of a Riemannian manifold of positive constant curvature II"
+    authors: [{family-names: Ikeda, given-names: Akira}]
+    journal: "Osaka Journal of Mathematics"
+    volume: 17
+    issue: 3
+    start: 691
+    end: 702
+    year: 1980
+    doi: 10.18910/10475
+  - type: article
+    title: "The fundamental group of a spherical space form is not audible"
+    authors:
+      - {family-names: Colantonio, given-names: Mauro}
+      - {family-names: Lauret, given-names: Emilio A.}
+    year: 2026
+    identifiers:
+      - {type: other, value: "arXiv:2602.12939"}
