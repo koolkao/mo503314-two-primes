@@ -108,7 +108,7 @@ The question, the conjecture and the even-d table are due to the MathOverflow as
 congruence modulo x^m − 1 is from Fedor Petrov's comment there. The method for prime d is Ikeda's (1980). The
 core argument of the full proof came from a Gemini 4 Neon (Google DeepMind) brainstorm; it was checked step by
 step and rewritten by Lane A, a Claude Code agent (Anthropic). The two-prime proof (Theorem A) was found by
-Claude Code agents (Fable). All of this was directed by the author, Ming-Chih Kao (Stanford University), who is
+Claude Code agents (Fable). All of this was directed by the author, Ming-Chih Kao, who is
 responsible for the work.
 
 ## License

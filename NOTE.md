@@ -1,6 +1,6 @@
 # MathOverflow 503314: the odd-d conjecture holds
 
-Ming-Chih Kao (Stanford University). Version 1.0.1, 28 November 2026.
+Ming-Chih Kao. Version 1.0.1, 28 November 2026.
 
 **Status:** v1.0.0: full answer for odd d, machine-checked in Lean 4 (`lean/`, standard axioms only; see README for
 the three route changes in the formal proof); three independent AI referees (Fable, Gemini, Astra) CORRECT on the

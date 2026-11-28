@@ -4,7 +4,7 @@ title: "MathOverflow 503314: the odd-d conjecture holds (with a Lean 4 proof)"
 authors:
   - family-names: Kao
     given-names: Ming-Chih
-    affiliation: Stanford University
+    orcid: "https://orcid.org/0000-0001-7274-9430"
 type: software
 abstract: >-
   MathOverflow 503314 conjectures that if r1, r2 have odd multiplicative order d modulo m, with
