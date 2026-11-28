@@ -2,6 +2,8 @@
 
 **Status: preliminary.** Paper proof; two independent referees (Fable, Gemini) CORRECT; no Lean.
 Computer search: no odd-d counterexample for any m ≤ 4200. Version 0.1.0, 28 November 2026.
+Novelty: new as far as we searched; Ikeda's 1983 paper (J. Math. Soc. Japan 35) has not yet been read, and this note
+will be updated if it already contains the two-prime case.
 
 ## The question and the result
 
