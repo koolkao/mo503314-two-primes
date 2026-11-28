@@ -1,0 +1,10 @@
+theorem brute force m=91 primes=[7, 13]: 2 subgroups, 1 degrees, collisions=0
+theorem brute force m=133 primes=[7, 19]: 4 subgroups, 2 degrees, collisions=0
+theorem brute force m=247 primes=[13, 19]: 4 subgroups, 2 degrees, collisions=0
+theorem brute force m=217 primes=[7, 31]: 5 subgroups, 2 degrees, collisions=0
+theorem brute force m=1729 primes=[7, 13, 19]: 8 subgroups, 2 degrees, collisions=0
+theorem brute force m=2821 primes=[7, 13, 31]: 10 subgroups, 2 degrees, collisions=0
+theorem brute force m=4921 primes=[7, 19, 37]: 24 subgroups, 2 degrees, collisions=0
+theorem brute force m=9139 primes=[13, 19, 37]: 24 subgroups, 2 degrees, collisions=0
+theorem brute force m=63973 primes=[7, 13, 19, 37]: 48 subgroups, 2 degrees, collisions=0
+nice -n 19 python3 referee_checks.py thm  1.20s user 0.06s system 71% cpu 1.771 total

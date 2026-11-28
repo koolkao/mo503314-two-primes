@@ -1,0 +1,7 @@
+[7, 13, 19] 2(b) norm formula max err 1.5347723092418164e-11 ; 2(c) character identity max err 2.3090343198483264e-12
+[7, 13, 19] (‡) tested on 10 (pair,j) instances with G1!=G2, mismatches: 0
+[7, 13, 31] 2(b) norm formula max err 2.5011104298755527e-11 ; 2(c) character identity max err 1.614855901464414e-12
+[7, 13, 31] (‡) tested on 12 (pair,j) instances with G1!=G2, mismatches: 0
+[7, 19, 37] 2(b) norm formula max err 1.8417267710901797e-11 ; 2(c) character identity max err 3.0900359075093598e-12
+[7, 19, 37] (‡) tested on 25 (pair,j) instances with G1!=G2, mismatches: 0
+nice -n 19 python3 referee_checks.py lemmas  0.86s user 0.06s system 63% cpu 1.447 total

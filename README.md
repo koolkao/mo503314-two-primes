@@ -1,9 +1,10 @@
-# MathOverflow 503314: the odd-d conjecture holds when m has at most two prime factors
+# MathOverflow 503314: the odd-d conjecture holds
 
-**Status: preliminary.** Paper proof; two independent referees (Fable, Gemini) CORRECT; no Lean.
-Computer search: no odd-d counterexample for any m ≤ 4200. Version 0.1.0, 28 November 2026.
-Novelty: new as far as we searched; Ikeda's 1983 paper (J. Math. Soc. Japan 35) has not yet been read, and this note
-will be updated if it already contains the two-prime case.
+**Status:** v0.2.0 (preliminary): full answer for odd d; paper proof; one independent referee (Fable) CORRECT on
+the full proof, two (Fable, Gemini) on the two-prime case; Astra review pending; no Lean; Ikeda 1983 unread.
+Computer search: no odd-d counterexample for any m ≤ 4200. Version 0.2.0, 28 November 2026 (v0.1.0 had the
+two-prime case only). Novelty: new as far as we searched; Ikeda's 1983 paper (J. Math. Soc. Japan 35) has not yet
+been read, and this note will be updated if it already contains these results.
 
 ## The question and the result
 
@@ -16,30 +17,45 @@ gcd(r_i − 1, m) = 1, satisfying for all k ∈ ℤ
 
 **Conjecture (MO 503314).** If d is odd, then r1^c ≡ r2 (mod m) for some c, i.e. ⟨r1⟩ = ⟨r2⟩ in (ℤ/m)^×.
 
-**Theorem A (this note).** The conjecture holds whenever m has at most two distinct prime factors, for every odd
-d. Only the absolute values of (*) at k coprime to m are needed.
+**Theorem (this note).** The conjecture holds: for every odd d and every m as above, ⟨r1⟩ = ⟨r2⟩. Only the
+absolute values of (*) are used.
+
+**Theorem A (appendix; v0.1.0).** A separate, shorter proof when m has at most two distinct prime factors, using
+only the absolute values of (*) at k coprime to m.
 
 Known before: d an odd prime (Ikeda, Osaka J. Math. 17 (1980), Theorem 3.7) and (ℤ/m)^× cyclic, i.e. m = p^k
-(Colantonio and Lauret, arXiv:2602.12939, Remark 2.6 and Corollary 1.8). The general case (three or more prime
-factors) is still open, as is Question 5.3 of Colantonio and Lauret, which we do not answer.
+(Colantonio and Lauret, arXiv:2602.12939, Remark 2.6 and Corollary 1.8). We do not claim to answer Question 5.3
+of Colantonio and Lauret (isospectral spherical space forms), which is the geometric problem behind the MO
+question; our result concerns (*) as stated there.
 
-The proof (NOTE.md) uses Dirichlet characters that are nontrivial on every prime-power factor (where non-unit
-exponents drop out and L(1, χ) ≠ 0), field norms to recover the orders of r_i modulo each prime power, and a
-"chain rule" on the multiset {g − 1} that forces every generator t of ⟨r1⟩ to satisfy t ≡ 3 modulo some prime
-of m; with two primes this is impossible.
+The proof (NOTE.md, Part I) reduces to squarefree m, then uses (**) at roots of unity of every order: the zero
+pattern and field norms show that G_i = ±⟨r_i⟩ have the same kernels modulo each m/q; even primitive Dirichlet
+characters (where non-unit exponents drop out and L(1, ψ) ≠ 0) give a vanishing identity for the shifted
+difference f(x + 1) + f(x − 1) of the indicator functions; a K-invariance vanishing lemma (additive Fourier
+analysis on ℤ/M, M squarefree) and a lemma that pairwise projections determine a cyclic subgroup then finish an
+induction on the number of prime factors. The appendix proof of Theorem A instead uses a "chain rule" on the
+multiset {g − 1}.
 
 ## Files
 
-- `NOTE.md`: credits, statement and full proof.
+- `NOTE.md`: credits, statement, the proof of the Theorem (Part I) and the proof of Theorem A (Appendix).
 - `code/search.py`: exact search. For each m it groups the admissible subgroups ⟨r⟩ by d and compares the
   polynomials Π (1 − x^{±r^u − 1}) modulo x^m − 1 (hash mod a 31-bit prime, every collision re-checked in exact
   integer arithmetic). Equality of these polynomials is equivalent to (*).
 - `code/fast.py`, `code/driver.py`: hash search for squarefree m (evaluation at an m-th root of unity modulo a
   61-bit prime, several points per divisor level, collisions re-checked exactly), run in short bursts with
   `state.json` checkpoints.
-- `code/output/`: logs. `search_odd_3_400.log`, `search_odd_401_2000.log`, `search_odd_2001_4200.log`: odd d,
-  no HIT line (no counterexample; the last run was started for 2001–10000 and stopped after m = 4200). `search_all_d_3_100.log`: all d, reproduces the asker's even-d table for
-  m ≤ 100 exactly. `hash_search_state.json` and `hash_search_last_burst.log`: partial squarefree search (2588 of
+- `code/check_full.py`: numerical checks of Lemma 2(b) (norm formula) and the character identity behind
+  Lemma 2(c) on m = 1729, 2387, 20801. `code/referee_lemma3.py`: rank of the Lemma 3 linear map on K-invariant
+  pairs (injective when all |K_j| ≥ 3; kernels when some |K_j| ≤ 2). `code/referee_checks.py thm`: direct
+  comparison of |(*)| over all admissible subgroups for 9 moduli up to 63973; `code/referee_checks.py lemmas`:
+  Lemma 2(b), 2(c) and identity (‡) on three 3-prime moduli. The last two scripts were written by the Fable
+  referee.
+- `code/output/`: logs. `check_full.log`, `referee_lemma3.log`, `referee_checks_thm.log`,
+  `referee_checks_lemmas.log`: outputs of the four checks above (v0.2.0, run 28 November 2026).
+  `search_odd_3_400.log`, `search_odd_401_2000.log`, `search_odd_2001_4200.log`: odd d, no HIT line (no
+  counterexample; the last run was started for 2001–10000 and stopped after m = 4200). `search_all_d_3_100.log`:
+  all d, reproduces the asker's even-d table for m ≤ 100 exactly. `hash_search_state.json` and `hash_search_last_burst.log`: partial squarefree search (2588 of
   11481 prime sets done, no hit; `driver.py LIMIT SECONDS` resumes from `state.json` in the working directory,
   so copy `hash_search_state.json` there first).
 
@@ -52,13 +68,19 @@ Python 3 with numpy and sympy (tested with Python 3.13, numpy 2, sympy 1.14).
     python3 search.py 3 100 all    # all d; prints the 16 even-d classes of the MO table
     python3 fast.py 19,37 100      # hash search, m = 19·37, odd composite d ≥ 9 (no HIT)
     python3 fast.py 19,37 100 all  # same modulus, all d: even-d collisions appear as HIT lines
+    python3 check_full.py          # Lemma 2(b), 2(c) numerics (seconds)
+    python3 referee_lemma3.py      # Lemma 3 injectivity ranks
+    python3 referee_checks.py thm  # direct search on 9 moduli
+    python3 referee_checks.py lemmas
 
 ## Credits
 
 The question, the conjecture and the even-d table are due to the MathOverflow asker; the reformulation as a
 congruence modulo x^m − 1 is from Fedor Petrov's comment there. The method for prime d is Ikeda's (1980). The
-proof was found and written by Claude Code agents directed by the author, Ming-Chih Kao (Stanford University),
-who is responsible for the work.
+core argument of the full proof came from a Gemini 4 Neon (Google DeepMind) brainstorm; it was checked step by
+step and rewritten by Lane A, a Claude Code agent (Anthropic). The two-prime proof (Theorem A) was found by
+Claude Code agents (Fable). All of this was directed by the author, Ming-Chih Kao (Stanford University), who is
+responsible for the work.
 
 ## License
 

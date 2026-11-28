@@ -1,0 +1,13 @@
+Lemma3 [7] [3] rank 4 of 4 INJECTIVE
+Lemma3 [13] [3] rank 8 of 8 INJECTIVE
+Lemma3 [7] [2] rank 5 of 6 kernel dim 1
+Lemma3 [7] [1] rank 5 of 12 kernel dim 7
+Lemma3 [7, 13] [3, 3] rank 16 of 16 INJECTIVE
+Lemma3 [7, 13] [3, 2] rank 24 of 24 INJECTIVE
+Lemma3 [7, 13] [3, 1] rank 44 of 48 kernel dim 4
+Lemma3 [7, 11] [3, 5] rank 8 of 8 INJECTIVE
+Lemma3 [7, 13, 19] [3, 3, 3] rank 96 of 96 INJECTIVE
+Lemma3 [7, 13, 19] [3, 3, 9] rank 32 of 32 INJECTIVE
+Lemma3 [11, 13] [5, 3] rank 16 of 16 INJECTIVE
+Lemma3 [7, 13] [6, 3] rank 8 of 8 INJECTIVE
+nice -n 19 python3 referee_lemma3.py  0.23s user 0.06s system 33% cpu 0.874 total
