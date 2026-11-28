@@ -1,9 +1,10 @@
 # MathOverflow 503314: the odd-d conjecture holds
 
-**Status:** v0.2.1 (preliminary): full answer for odd d; paper proof; three independent referees (Fable, Gemini,
-Astra) CORRECT on the full proof, two (Fable, Gemini) on the two-prime case; no Lean; Ikeda 1983 unread.
-Computer search: no odd-d counterexample for any m ≤ 4200. Version 0.2.1, 28 November 2026 (v0.2.0 plus the
-referees' fixes, see `REVIEW-RESPONSES.md`; v0.1.0 had the two-prime case only). The referees are AI models; no
+**Status:** v1.0.0: full answer for odd d, **machine-checked in Lean 4** (Mathlib, `lean/`, standard axioms
+only); paper proof refereed by three independent AI referees (Fable, Gemini, Astra: CORRECT on the full proof, two on
+the two-prime case); Ikeda 1983 unread.
+Computer search: no odd-d counterexample for any m ≤ 4200. Version 1.0.0, 28 November 2026 (v0.2.1 plus the Lean
+formalization; v0.2.1 had the referees' fixes, see `REVIEW-RESPONSES.md`; v0.1.0 had the two-prime case only). The referees are AI models; no
 human expert has checked the proof yet. Novelty: new as far as we searched; Ikeda's 1983 paper (J. Math. Soc. Japan 35) has not yet
 been read, and this note will be updated if it already contains these results.
 
@@ -36,6 +37,25 @@ difference f(x + 1) + f(x − 1) of the indicator functions; a K-invariance vani
 analysis on ℤ/M, M squarefree) and a lemma that pairwise projections determine a cyclic subgroup then finish an
 induction on the number of prime factors. The appendix proof of Theorem A instead uses a "chain rule" on the
 multiset {g − 1}.
+
+## Lean formalization (v1.0.0)
+
+`lean/` is a Lake project (Lean v4.33.1, Mathlib `0df444a`, the pinned environment of formal-conjectures) that
+proves the Theorem for every odd d and every m, as `theorem mo503314` in `lean/Main.lean`, with axioms
+`propext, Classical.choice, Quot.sound` only. `lean/Check.lean` restates the statement independently (the text of
+`lean/Statement.lean.txt`) and proves it by `exact mo503314 …`. `lean/MO503314Full.lean` is the same proof as one
+file (not part of the Lake build; check it with `lake env lean MO503314Full.lean`). Build: `cd lean && lake exe
+cache get && lake build`; `BUILD-LOG.txt` records a build from a fresh clone. The formal proof follows Part I with
+three changes of route: (1) instead of τ(χ) ≠ 0 for imprimitive characters (absent from Mathlib) it uses injectivity
+of the additive Fourier transform relative to a set T of primes (a function vanishing at multiples of primes in T,
+whose transform vanishes at frequencies prime to T, is zero); (2) Lemma 3 is proved at the full modulus,
+coordinate-free (averaging over the multipliers 1, t, t² one prime at a time), so the "fix the other coordinates"
+step disappears; (3) the case with one non-essential prime p uses an explicit (N/p)-periodic correction term
+λ(y) = Λ(y mod N/p)/(p − 1). The analytic input L(1, ψ) ≠ 0 is Mathlib's. The formalization was written by Lane A,
+a Claude Code agent (Anthropic); module list in `lean/README-lean.md`.
+
+**Note on the statement.** In Lean, `π` must come from `open Real`; with only `open Complex` an auto-bound
+implicit `π : ℂ` silently changes the meaning. `lean/Statement.lean.txt` uses `open Complex Real`.
 
 ## Files
 
@@ -89,4 +109,4 @@ responsible for the work.
 
 ## License
 
-Apache-2.0. Cite via `CITATION.cff`.
+Apache-2.0. Cite via `CITATION.cff`. Changes: `CHANGELOG.md`.

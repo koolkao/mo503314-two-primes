@@ -1,9 +1,10 @@
 # MathOverflow 503314: the odd-d conjecture holds
 
-Ming-Chih Kao (Stanford University). Version 0.2.1, 28 November 2026. **Preliminary.**
+Ming-Chih Kao (Stanford University). Version 1.0.0, 28 November 2026.
 
-**Status:** v0.2.1 (preliminary): full answer for odd d; paper proof; three independent referees (Fable, Gemini,
-Astra) CORRECT on the full proof, two (Fable, Gemini) on the two-prime case; no Lean; Ikeda 1983 unread.
+**Status:** v1.0.0: full answer for odd d, machine-checked in Lean 4 (`lean/`, standard axioms only; see README for
+the three route changes in the formal proof); three independent AI referees (Fable, Gemini, Astra) CORRECT on the
+paper proof, two (Fable, Gemini) on the two-prime case; Ikeda 1983 unread.
 v0.2.1 adds the referees' fixes (s ≥ 2 in Lemmas 2(b) and 4, and clarifications); see `REVIEW-RESPONSES.md`.
 
 ## Credits and prior work
@@ -35,7 +36,8 @@ number of prime factors) came from a brainstorm by Gemini 4 Neon (Google DeepMin
 is responsible for the work. Referees: a fresh Fable instance (adversarial, with numerical checks), Gemini 4 Neon and Astra 6.2
 (two separate runs) each found Part I correct; their fixes are applied here (`REVIEW-RESPONSES.md`). Fable and
 Gemini 4 Neon independently found the Appendix correct. These are AI referees; no human expert has checked the
-proof yet. Nothing is formalised in Lean.
+proof yet. The Theorem (Part I, all odd d) is formalised in Lean 4 with Mathlib (`lean/`; v1.0.0), with
+the route changes listed in README.md; the Appendix (Theorem A) is not formalised separately (it is a special case).
 
 ## Statement
 
