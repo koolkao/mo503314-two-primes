@@ -1,10 +1,10 @@
 # MathOverflow 503314: the odd-d conjecture holds
 
-Ming-Chih Kao (Stanford University). Version 1.0.0, 28 November 2026.
+Ming-Chih Kao (Stanford University). Version 1.0.1, 28 November 2026.
 
 **Status:** v1.0.0: full answer for odd d, machine-checked in Lean 4 (`lean/`, standard axioms only; see README for
 the three route changes in the formal proof); three independent AI referees (Fable, Gemini, Astra) CORRECT on the
-paper proof, two (Fable, Gemini) on the two-prime case; Ikeda 1983 unread.
+paper proof, two (Fable, Gemini) on the two-prime case; Ikeda 1983 read in full (v1.0.1; no overlap, see Credits).
 v0.2.1 adds the referees' fixes (s ≥ 2 in Lemmas 2(b) and 4, and clarifications); see `REVIEW-RESPONSES.md`.
 
 ## Credits and prior work
@@ -16,15 +16,22 @@ v0.2.1 adds the referees' fixes (s ≥ 2 in Lemmas 2(b) and 4, and clarification
   congruence of polynomials modulo x^m − 1, which is how our search code tests it.
 - **d an odd prime.** A. Ikeda, *On the spectrum of a Riemannian manifold of positive constant curvature II*,
   Osaka J. Math. 17 (1980), 691–702, doi:10.18910/10475, Theorem 3.7 (via Franz's lemma). We use his idea of
-  removing the factors 1 − ξ^a with a not prime to m. Ikeda's 1983 paper (J. Math. Soc. Japan 35) has not yet
-  been read; this note will be updated if it already contains any of the results below.
+  removing the factors 1 − ξ^a with a not prime to m.
+- **Ikeda 1983.** A. Ikeda, *On spherical space forms which are isospectral but not isometric*, J. Math. Soc.
+  Japan 35 (1983), 437–444, doi:10.2969/jmsj/03530437 (read in full for v1.0.1). Theorem 1 (p. 442) shows that
+  irreducible Type 1 space forms with *isomorphic* noncyclic groups are isospectral (an explicit bijection
+  A^sB^t ↦ A^sB^{lt} matching characteristic polynomials via (3.9), p. 443); Theorem 2 (p. 443) states that for
+  d an odd prime, (2d − 1)-dimensional forms with noncyclic groups are isospectral iff their groups are
+  isomorphic, the "only if" part being quoted from the 1980 paper above; Theorems 3–4 (p. 444) give isospectral
+  non-isometric pairs with isomorphic groups. The paper never compares different subgroups ⟨r_1⟩ ≠ ⟨r_2⟩ for
+  composite d, and contains neither the Theorem nor Theorem A below.
 - **(ℤ/m)^× cyclic (m = p^k).** Then ⟨r1⟩ = ⟨r2⟩ holds for any two elements of the same order; see
   M. Colantonio and E. A. Lauret, *The fundamental group of a spherical space form is not audible*,
   arXiv:2602.12939 v2 (August 2026; Doc. Math., in press), Remark 2.6 and Corollary 1.8. Their Question 5.3
   (isospectral spherical space forms of dimension ≡ 1 mod 4 with non-isomorphic fundamental groups) is the
   geometric problem behind the MO question. **We do not claim to answer Question 5.3.** The Theorem below concerns
   the identity (*) exactly as stated in MO 503314.
-- **What is new here**, as far as we have searched (27–28 November 2026): the conjecture for every odd d and
+- **What is new here**, as far as we have searched (27–28 November 2026; Ikeda 1983 checked in full): the conjecture for every odd d and
   every m (Theorem, Part I), and, with a separate and shorter proof, the case where m has at most two distinct
   prime factors (Theorem A, Appendix; this was version 0.1.0).
 

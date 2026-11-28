@@ -14,11 +14,11 @@ abstract: >-
   most two distinct prime factors (version 0.1.0). Known before: d an odd prime (Ikeda 1980, Theorem 3.7) and m a
   prime power (Colantonio-Lauret, arXiv:2602.12939). We do not claim to answer Question 5.3 of Colantonio-Lauret.
   Status: machine-checked in Lean 4 with Mathlib (standard axioms only, version 1.0.0); three independent AI referees (Fable, Gemini, Astra) found the full proof
-  correct and two (Fable, Gemini) the two-prime proof; no human expert check yet; Ikeda 1983 not yet read. An exact computer
+  correct and two (Fable, Gemini) the two-prime proof; no human expert check yet; Ikeda 1983 read in full (no overlap; it restates only the odd-prime case, Theorem 2). An exact computer
   search finds no odd-d counterexample for any m <= 4200. The core argument of the full proof came from a Gemini 4
   Neon brainstorm, checked and rewritten by a Claude Code agent; the two-prime proof is by Claude Code agents. All
   of it was directed by the author, who is responsible for the work.
-version: 1.0.0
+version: 1.0.1
 date-released: 2026-11-28
 license: Apache-2.0
 repository-code: "https://github.com/koolkao/mo503314-two-primes"
@@ -38,6 +38,16 @@ references:
     end: 702
     year: 1980
     doi: 10.18910/10475
+  - type: article
+    title: "On spherical space forms which are isospectral but not isometric"
+    authors: [{family-names: Ikeda, given-names: Akira}]
+    journal: "Journal of the Mathematical Society of Japan"
+    volume: 35
+    issue: 3
+    start: 437
+    end: 444
+    year: 1983
+    doi: 10.2969/jmsj/03530437
   - type: article
     title: "The fundamental group of a spherical space form is not audible"
     authors:

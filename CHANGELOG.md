@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 (28 November 2026)
+- Read Ikeda, J. Math. Soc. Japan 35 (1983) 437–444 in full. It does not contain the Theorem or Theorem A: it
+  treats isomorphic groups (Theorems 1, 3, 4) and restates the odd-prime case as Theorem 2 (p. 443), citing the
+  1980 paper. "Unread" wording replaced by page-specific citations (README, NOTE, CITATION.cff, .zenodo.json).
+
 ## 1.0.0 (28 November 2026)
 - Lean 4 formalization of the Theorem for every odd d and every m (`lean/`, Lean v4.33.1, Mathlib 0df444a;
   axioms propext, Classical.choice, Quot.sound). `lean/Check.lean` restates the statement and checks it.

@@ -2,11 +2,13 @@
 
 **Status:** v1.0.0: full answer for odd d, **machine-checked in Lean 4** (Mathlib, `lean/`, standard axioms
 only); paper proof refereed by three independent AI referees (Fable, Gemini, Astra: CORRECT on the full proof, two on
-the two-prime case); Ikeda 1983 unread.
-Computer search: no odd-d counterexample for any m ≤ 4200. Version 1.0.0, 28 November 2026 (v0.2.1 plus the Lean
+the two-prime case); Ikeda 1983 read in full (v1.0.1): it does not contain the Theorem.
+Computer search: no odd-d counterexample for any m ≤ 4200. Version 1.0.1, 28 November 2026 (v1.0.0 with the Ikeda 1983 check; v1.0.0 was v0.2.1 plus the Lean
 formalization; v0.2.1 had the referees' fixes, see `REVIEW-RESPONSES.md`; v0.1.0 had the two-prime case only). The referees are AI models; no
-human expert has checked the proof yet. Novelty: new as far as we searched; Ikeda's 1983 paper (J. Math. Soc. Japan 35) has not yet
-been read, and this note will be updated if it already contains these results.
+human expert has checked the proof yet. Novelty: new as far as we searched. Ikeda's 1983 paper (J. Math. Soc. Japan 35 (1983) 437–444,
+doi:10.2969/jmsj/03530437) has now been read in full: it treats isospectral spherical space forms with *isomorphic*
+noncyclic Type 1 groups and only restates the odd-prime case of this question (see "Known before"); it does not
+contain the Theorem or Theorem A.
 
 ## The question and the result
 
@@ -25,7 +27,9 @@ absolute values of (*) are used.
 **Theorem A (appendix; v0.1.0).** A separate, shorter proof when m has at most two distinct prime factors, using
 only the absolute values of (*) at k coprime to m.
 
-Known before: d an odd prime (Ikeda, Osaka J. Math. 17 (1980), Theorem 3.7) and (ℤ/m)^× cyclic, i.e. m = p^k
+Known before: d an odd prime (Ikeda, Osaka J. Math. 17 (1980), Theorem 3.7, the algebraic step of his
+Theorem 3.1; restated geometrically in Ikeda, J. Math. Soc. Japan 35 (1983), Theorem 2, p. 443, whose "only if"
+part cites the 1980 paper) and (ℤ/m)^× cyclic, i.e. m = p^k
 (Colantonio and Lauret, arXiv:2602.12939, Remark 2.6 and Corollary 1.8). We do not claim to answer Question 5.3
 of Colantonio and Lauret (isospectral spherical space forms), which is the geometric problem behind the MO
 question; our result concerns (*) as stated there.
